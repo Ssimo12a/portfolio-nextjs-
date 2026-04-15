@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Premium Neon Cyberpunk Theme */
+:root {
+  --neon-bg-start: #0a0a1a;
+  --neon-bg-end: #1a0033;
+  --neon-primary: #00d4ff;
+  --neon-secondary: #7c3aed;
+  --neon-glow: 0 0 20px rgba(0, 212, 255, 0.5);
+  --neon-glow-strong: 0 0 40px rgba(0, 212, 255, 0.8);
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  color-scheme: light dark;
+  font-family:
+    "Inter",
+    "SF Pro Display",
+    -apple-system,
+    sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100vh;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(
+    135deg,
+    var(--neon-bg-start) 0%,
+    var(--neon-bg-end) 50%,
+    var(--neon-primary) 100%
+  );
+  background-attachment: fixed;
+  color: #ffffff;
+  line-height: 1.7;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.sectionContainer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Floating Particles Background */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, #00d4ff, transparent),
+    radial-gradient(2px 2px at 40px 70px, rgba(124, 58, 237, 0.8), transparent),
+    radial-gradient(1px 1px at 90px 40px, #7c3aed, transparent),
+    radial-gradient(1px 1px at 130px 80px, #00d4ff, transparent);
+  background-repeat: repeat;
+  background-size: 200px 100px;
+  animation: float 20s infinite linear;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-20px) rotate(360deg);
+  }
+}
+
+/* Neon Glow Classes */
+.neon-glow {
+  box-shadow: var(--neon-glow);
+}
+
+.neon-glow-strong {
+  box-shadow: var(--neon-glow-strong);
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+}
+
+/* Enhanced Links & Buttons */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+a:hover {
+  text-shadow: var(--neon-glow);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+  border-radius: 24px;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  transition: all 0.3s ease;
+}
+
+/* Responsive Text */
+@layer base {
+  h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+  }
+  h2 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  h3 {
+    font-size: clamp(1.25rem, 3vw, 2rem);
+  }
+}
+
+/* Dark mode overrides */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-bg: rgba(0, 0, 0, 0.4);
+  }
+}
+
+.dark {
+  --neon-bg-start: #000000;
+  --neon-bg-end: #0a0a1a;
+  --glass-bg: rgba(0, 0, 0, 0.4);
+}

@@ -1,0 +1,112 @@
+/* Premium Neon About Section */
+.section {
+  @apply py-24 px-6 lg:px-8 min-h-screen flex items-center;
+}
+
+.container {
+  @apply max-w-7xl mx-auto;
+}
+
+.heroText {
+  @apply text-center mb-24;
+}
+
+.heroTitle {
+  @apply text-5xl md:text-7xl lg:text-8xl font-black mb-8 bg-gradient-to-r from-white via-cyan-300 to-purple-400 bg-clip-text text-transparent drop-shadow-2xl;
+  text-shadow: var(--neon-glow-strong);
+}
+
+.heroSubtitle {
+  @apply text-xl md:text-2xl lg:text-3xl text-white/90 max-w-4xl mx-auto leading-relaxed px-4;
+}
+
+.skillsGrid {
+  @apply grid md:grid-cols-3 gap-8 mb-24;
+}
+
+.skillCard {
+  @apply glass rounded-3xl p-10 text-center group hover:neon-glow-strong transition-all duration-700 cursor-pointer relative overflow-hidden;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.skillCard::before {
+  content: "";
+  @apply absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-purple-500/20 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-xl;
+  z-index: -1;
+}
+
+.skillIconContainer {
+  @apply w-28 h-28 mx-auto mb-8 rounded-2xl flex items-center justify-center relative group-hover:rotate-180 transition-all duration-1000;
+  background: linear-gradient(
+    135deg,
+    var(--neon-primary),
+    var(--neon-secondary)
+  );
+  box-shadow: var(--neon-glow-strong);
+}
+
+.skillIcon {
+  @apply text-white drop-shadow-lg;
+}
+
+.skillTitle {
+  @apply text-3xl md:text-4xl font-bold mb-6 text-white group-hover:drop-shadow-2xl;
+}
+
+.skillDesc {
+  @apply text-lg text-white/85 leading-relaxed;
+}
+
+.parcoursContainer {
+  @apply text-center max-w-4xl mx-auto;
+}
+
+.parcoursTitle {
+  @apply text-4xl md:text-5xl font-bold mb-12 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent;
+  text-shadow: var(--neon-glow);
+}
+
+.parcoursCard {
+  @apply glass rounded-3xl p-12 lg:p-20 shadow-2xl relative;
+}
+
+.parcoursCard::before {
+  content: "";
+  @apply absolute inset-0 rounded-3xl bg-gradient-to-r from-cyan-500/10 to-purple-500/10 blur-xl opacity-70 pointer-events-none;
+}
+
+.parcoursText {
+  @apply text-xl md:text-2xl text-white/90 leading-relaxed relative z-10 max-w-3xl mx-auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .heroTitle {
+    @apply text-4xl;
+  }
+
+  .skillCard {
+    @apply p-8;
+  }
+
+  .parcoursCard {
+    @apply p-8;
+  }
+}
+
+/* 3D Tilt Effect */
+@keyframes tiltIn {
+  0% {
+    transform: rotateX(20deg) rotateY(20deg) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(0) rotateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.skillCard {
+  animation: tiltIn 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
